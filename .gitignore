@@ -3,3 +3,9 @@
 *.skel.h
 vmlinux.h
 build/
+*.cmd
+*.mod
+*.mod.c
+modules.order
+Module.symvers
+module/test_ioctl
