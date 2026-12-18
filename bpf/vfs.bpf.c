@@ -3,6 +3,7 @@
 #include <bpf/bpf_tracing.h>
 #include <bpf/bpf_core_read.h>
 #include "kernex_common.h"
+#include "kernex_self.h"
 
 #define MAY_WRITE 0x2
 #define MAY_READ  0x4
@@ -33,6 +34,7 @@ static __always_inline int path_allowed(const char *p)
 
 static __always_inline int emit_vfs(struct file *file, __u32 op)
 {
+    if (is_self(bpf_get_current_pid_tgid() >> 32)) return 0;
     struct task_struct *task = (struct task_struct *)bpf_get_current_task();
     struct event *e = bpf_ringbuf_reserve(&rb, sizeof(*e), 0);
     if (!e) { count_drop(); return 0; }

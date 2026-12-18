@@ -33,14 +33,14 @@ struct event {
 struct {
     __uint(type, BPF_MAP_TYPE_RINGBUF);
     __uint(max_entries, 4 * 1024 * 1024);
-} rb SEC(".maps");
+} rb __weak SEC(".maps");
 
 struct {
     __uint(type, BPF_MAP_TYPE_ARRAY);
     __uint(max_entries, 1);
     __type(key, __u32);
     __type(value, __u64);
-} drop_counter SEC(".maps");
+} drop_counter __weak SEC(".maps");
 #endif
 
 #endif
